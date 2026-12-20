@@ -1,0 +1,230 @@
+{
+  "info": {
+    "name": "AgriSense Local Prototype",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "demoUser",
+      "value": "2"
+    },
+    {
+      "key": "plotId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Demo users",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/demo-users"
+      }
+    },
+    {
+      "name": "My profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/users/me"
+      }
+    },
+    {
+      "name": "Farms",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/farms"
+      }
+    },
+    {
+      "name": "Plots",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/plots"
+      }
+    },
+    {
+      "name": "Selected dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/dashboard"
+      }
+    },
+    {
+      "name": "FPO overview",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/overview"
+      }
+    },
+    {
+      "name": "Simulate soil",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/readings/simulate"
+      }
+    },
+    {
+      "name": "Refresh weather",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/weather/refresh"
+      }
+    },
+    {
+      "name": "Irrigation recommendation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/recommendation"
+      }
+    },
+    {
+      "name": "Log demo irrigation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/irrigation-events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"volumeLitres\": 12000,\n  \"notes\": \"Demo event\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Generate advisories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/advisories"
+      }
+    },
+    {
+      "name": "Notifications",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          }
+        ],
+        "url": "{{baseUrl}}/notifications"
+      }
+    },
+    {
+      "name": "Ask assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Demo-User",
+            "value": "{{demoUser}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/plots/{{plotId}}/assistant",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"Explain the irrigation recommendation for this plot.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

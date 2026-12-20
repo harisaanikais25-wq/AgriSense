@@ -1,0 +1,19 @@
+import React,{useId} from 'react';
+import {AlertCircle,CheckCircle2,LoaderCircle,Inbox,ArrowRight} from 'lucide-react';
+export function Card({children,className='',title,subtitle,action}){return <section className={'card '+className}>{(title||action)&&<div className="card-head"><div>{title&&<h2>{title}</h2>}{subtitle&&<p className="muted">{subtitle}</p>}</div>{action}</div>}{children}</section>}
+export function Button({children,variant='primary',icon:Icon,busy=false,className='',disabled=false,type='button',...props}){return <button type={type} className={'btn '+variant+' '+className} disabled={disabled||busy} {...props}>{busy?<LoaderCircle size={16} className="spin"/>:Icon?<Icon size={17}/>:null}{children}</button>}
+export function Badge({children,tone='neutral'}){return <span className={'badge '+tone}>{children}</span>}
+export function ActionBadge({action}){return <Badge tone={action==='IRRIGATE'?'amber':action==='WAIT'?'green':'red'}>{action==='REVIEW'?'Review manually':action==='IRRIGATE'?'Irrigate':'Wait'}</Badge>}
+export function Loading(){return <div role="status" className="state"><LoaderCircle size={24} className="spin"/><span>Loading data…</span></div>}
+export function ErrorState({message,onRetry}){return <div role="alert" className="state error"><AlertCircle size={24}/><span>{message}</span>{onRetry&&<Button variant="secondary" onClick={onRetry}>Retry</Button>}</div>}
+export function Empty({message='No records yet.'}){return <div className="state"><Inbox size={25}/><span>{message}</span></div>}
+export function DataState({state,children,empty}){if(state.loading)return <Loading/>;if(state.error)return <ErrorState message={state.error} onRetry={state.reload}/>;if(state.data==null||(Array.isArray(state.data)&&!state.data.length))return <Empty message={empty}/>;return children(state.data)}
+export function PageHeading({eyebrow,title,description,action}){return <div className="page-heading"><div>{eyebrow&&<p className="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description&&<p>{description}</p>}</div>{action}</div>}
+export function Metric({label,value,unit,detail,icon:Icon,tone='green'}){return <Card className="metric"><div className="metric-top"><span>{label}</span>{Icon&&<span className={'metric-icon '+tone}><Icon size={20}/></span>}</div><strong>{value??'—'} {unit&&<small>{unit}</small>}</strong><div className="muted small">{detail}</div></Card>}
+export function Field({label,as='input',children,error, ...props}){const id=useId();return <div className="field"><label htmlFor={id}>{label}</label>{as==='select'?<select id={id} {...props}>{children}</select>:as==='textarea'?<textarea id={id} {...props}/>:<input id={id} {...props}/>} {error&&<small className="error-text">{error}</small>}</div>}
+export function Table({columns,rows}){return <div className="table-scroll"><table><thead><tr>{columns.map(c=><th key={c.key}>{c.label}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.id}>{columns.map(c=><td key={c.key}>{c.render?c.render(row):row[c.key]??'—'}</td>)}</tr>)}</tbody></table></div>}
+export function Notice({children,tone='info'}){return <div className={'notice '+tone}><AlertCircle size={17} className="shrink-0"/><div>{children}</div></div>}
+export const formatDate=v=>v?new Date(v).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}):'—';
+export const num=(v,dec=1)=>v==null?'—':Number(v).toLocaleString('en-IN',{maximumFractionDigits:dec});
+export const stageLabel=s=>({INITIAL:'Initial',DEVELOPMENT:'Development',MID:'Mid-season',LATE:'Late season'}[s]||'Not set');
+export const sourceLabel=s=>({SIMULATED:'Simulated',USER_ENTERED:'User-entered demo',DEMO:'Demo sample',OPEN_METEO:'Open-Meteo model',LIVE:'Live model',CACHED:'Cached model',STALE:'Stale model',UNAVAILABLE:'Unavailable'}[s]||s||'Unknown');
